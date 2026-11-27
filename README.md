@@ -155,7 +155,7 @@ development). Its deployment is independent of the app build:
    - create a dmg: `create-dmg --volname "Apexo Installer" --window-pos 200 120 --window-size 800 400 --icon-size 100 --icon "Apexo.app" 200 190 --hide-extension "Apexo.app" --app-drop-link 600 185 "apexo-installer.dmg" "apexo.app"`
    - Notarize DMG: `xcrun notarytool submit apexo-installer.dmg --apple-id "ali.a.saleem@outlook.com" --team-id "8T5VB3M83P" --password "APP_SPECIFIC_PASSWORD" --wait` (replace app specific password with the app specific password from macos directory).
    - staple dmg: `xcrun stapler staple apexo-installer.dmg`
-   - Upload it: `wrangler r2 object put apexo-releases/releases/0.10.6/Apexo-Installer.dmg --file=Apexo-Installer.dmg --remote`
+   - Upload it: `wrangler r2 object put apexo-releases/releases/0.17.1/Apexo-Installer.dmg --file=Apexo-Installer.dmg --remote`
    - Update the `metadata.json` and upload it: `wrangler r2 object put apexo-releases/metadata.json --file=metadata.json --remote`
    - troubleshooting:
       - `error: The sandbox is not in sync with the Podfile.lock` with `diff: .../Pods/Manifest.lock: No such file or directory`: look at the directory the error prints. A path under `ios/` (and a `Release-iphoneos` intermediate) means the **iOS** workspace was archived - close it and archive `macos/Runner.xcworkspace` instead.
